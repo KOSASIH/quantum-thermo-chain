@@ -1,0 +1,84 @@
+{
+  "name": "quantum-thermo-chain-web4",
+  "version": "1.0.0",
+  "description": "Web4 decentralized dashboard for Quantum-Thermo-Chain energy visualization and tokenization.",
+  "main": "src/frontend/web4/dashboard.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --watchAll=false",
+    "eject": "react-scripts eject",
+    "lint": "eslint src/ --ext .js,.jsx",
+    "lint:fix": "eslint src/ --ext .js,.jsx --fix",
+    "audit": "npm audit --audit-level=moderate",
+    "build:quantum": "npm run build && echo 'Quantum-themed build complete'",
+    "deploy:web4": "npm run build && surge build quantum-thermo-chain.surge.sh",
+    "ci:test": "npm run lint && npm run test -- --coverage --watchAll=false",
+    "storybook": "start-storybook -p 6006 -s public",
+    "analyze": "npm run build && npx serve -s build -l 3001"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "web3": "^1.8.2",
+    "socket.io-client": "^4.7.2",
+    "chart.js": "^4.3.0",
+    "react-chartjs-2": "^5.2.0",
+    "axios": "^1.4.0",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.6.0",
+    "styled-components": "^6.0.7"
+  },
+  "devDependencies": {
+    "@storybook/react": "^7.0.26",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/user-event": "^14.4.3",
+    "eslint": "^8.44.0",
+    "eslint-plugin-react": "^7.32.2",
+    "surge": "^0.23.1",
+    "serve": "^14.2.0",
+    "webpack-bundle-analyzer": "^4.9.0"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KOSASIH/quantum-thermo-chain.git"
+  },
+  "keywords": [
+    "quantum",
+    "thermodynamics",
+    "blockchain",
+    "web4",
+    "energy",
+    "decentralized"
+  ],
+  "author": "KOSASIH",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/KOSASIH/quantum-thermo-chain/issues"
+  },
+  "homepage": "https://github.com/KOSASIH/quantum-thermo-chain#readme"
+}
