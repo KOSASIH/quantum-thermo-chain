@@ -1,5 +1,5 @@
 # Core Quantum Computing (Qiskit ecosystem for algorithms, circuits, and oracles)
-qiskit==0.44.1  # Quantum SDK for building circuits (e.g., Shor's for secure keys)
+qiskit==1.4.2  # Quantum SDK for building circuits (e.g., Shor's for secure keys)
 qiskit-aer==0.12.2  # High-performance simulator for quantum circuits (local testing)
 qiskit-ibmq-provider==0.20.2  # Access to IBM Quantum hardware for real fusion simulations
 qiskit-optimization==0.6.0  # Quantum optimization for energy efficiency (e.g., VQE for thermodynamic throughput)
