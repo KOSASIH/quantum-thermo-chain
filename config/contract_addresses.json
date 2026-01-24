@@ -1,0 +1,152 @@
+{
+  "version": "1.0.0",
+  "description": "Quantum-Thermo-Chain contract addresses and metadata. Auto-updated by CI/CD.",
+  "networks": {
+    "sepolia": {
+      "rpc_url": "https://sepolia.infura.io/v3/YOUR_INFURA_ID",
+      "chain_id": 11155111,
+      "contracts": {
+        "FusionJoule": {
+          "address": "0x1234567890abcdef1234567890abcdef12345678",
+          "abi": [
+            {
+              "inputs": [
+                {
+                  "internalType": "address",
+                  "name": "_energyOracle",
+                  "type": "address"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "_latticePublicKey",
+                  "type": "bytes32"
+                }
+              ],
+              "stateMutability": "nonpayable",
+              "type": "constructor"
+            },
+            {
+              "inputs": [],
+              "name": "getThermodynamicThroughput",
+              "outputs": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "stateMutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "internalType": "bytes32",
+                  "name": "messageHash",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "quantumSignature",
+                  "type": "bytes"
+                }
+              ],
+              "name": "mintJoules",
+              "outputs": [],
+              "stateMutability": "nonpayable",
+              "type": "function"
+            }
+          ],
+          "deployment_tx": "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+          "deployed_at": "2023-10-01T12:00:00Z",
+          "quantum_metadata": {
+            "lattice_key_hash": "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+            "entropy_threshold": 0.85,
+            "waste_debit_factor": 0.05
+          }
+        },
+        "EnergyOracle": {
+          "address": "0xabcdef1234567890abcdef1234567890abcdef12345678",
+          "abi": [
+            {
+              "inputs": [],
+              "name": "getEnergyData",
+              "outputs": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "stateMutability": "pure",
+              "type": "function"
+            }
+          ],
+          "deployment_tx": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+          "deployed_at": "2023-10-01T11:30:00Z",
+          "quantum_metadata": {
+            "simulation_fallback": true,
+            "api_integrations": ["OpenEI", "ENTSO-E"]
+          }
+        }
+      }
+    },
+    "mainnet": {
+      "rpc_url": "https://mainnet.infura.io/v3/YOUR_INFURA_ID",
+      "chain_id": 1,
+      "contracts": {
+        "FusionJoule": {
+          "address": "0x0000000000000000000000000000000000000000",
+          "abi": [],
+          "deployment_tx": null,
+          "deployed_at": null,
+          "quantum_metadata": {}
+        }
+      }
+    }
+  },
+  "validation_schema": {
+    "type": "object",
+    "properties": {
+      "version": { "type": "string" },
+      "networks": {
+        "type": "object",
+        "patternProperties": {
+          ".*": {
+            "type": "object",
+            "properties": {
+              "contracts": {
+                "type": "object",
+                "patternProperties": {
+                  ".*": {
+                    "type": "object",
+                    "properties": {
+                      "address": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+                      "abi": { "type": "array" },
+                      "deployment_tx": { "type": ["string", "null"] },
+                      "deployed_at": { "type": ["string", "null"] },
+                      "quantum_metadata": { "type": "object" }
+                    },
+                    "required": ["address", "abi"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "last_updated": "2023-10-01T12:00:00Z",
+  "updated_by": "CI/CD Pipeline"
+}
