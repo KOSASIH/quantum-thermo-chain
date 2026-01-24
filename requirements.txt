@@ -45,7 +45,7 @@ tqdm==4.65.0  # Progress bars for long simulations (e.g., fusion runs)
 # For quantum hardware acceleration
 qiskit-metal==0.1.5  # Quantum circuit design (extras)
 # For AI-driven predictions in thermodynamics
-scikit-learn==1.3.0  # Machine learning for energy forecasting (extras)
+scikit-learn==1.5.0  # Machine learning for energy forecasting (extras)
 tensorflow==2.13.0  # Deep learning for predictive models (extras)
 # For IoT grid sensors
 paho-mqtt==1.6.1  # MQTT protocol for real-time sensor data (extras)
