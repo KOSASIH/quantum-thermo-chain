@@ -26,7 +26,7 @@ pint==0.22  # Unit conversions (e.g., Joules to thermodynamic units)
 
 # Backend and API (RESTful services for Web4)
 flask==2.3.3  # Lightweight web framework for API endpoints
-flask-cors==4.0.0  # CORS support for decentralized frontends
+flask-cors==6.0.0  # CORS support for decentralized frontends
 gunicorn==21.2.0  # WSGI server for production deployment
 
 # Testing and Quality Assurance (Comprehensive for quantum and grid)
