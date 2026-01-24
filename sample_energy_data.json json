@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "description": "Sample energy grid data for Quantum-Thermo-Chain testing and simulations. Includes fusion reactor outputs, carbon tracking, and efficiency metrics.",
+    "source": "Simulated based on ITER fusion models and OpenEI APIs",
+    "version": "1.0.0",
+    "units": {
+      "joules": "J",
+      "carbon": "kg CO2",
+      "efficiency": "fraction (0-1)",
+      "entropy": "J/K",
+      "temperature": "K"
+    },
+    "fusion_reactor": {
+      "type": "tokamak",
+      "plasma_temp": 150000000,
+      "confinement_time": 1.0,
+      "waste_debit_factor": 0.05
+    },
+    "quantum_integration": {
+      "optimized": false,
+      "entropy_minimized": false,
+      "note": "Run through energy_optimizer.py for quantum enhancements"
+    }
+  },
+  "data": [
+    {
+      "timestamp": "2023-10-01T00:00:00Z",
+      "joules": 1200.5,
+      "carbon": 45.2,
+      "efficiency": 0.85,
+      "entropy": 1.38e-23,
+      "temperature": 150000000,
+      "waste_debit": -2.26,
+      "thermodynamic_throughput": 1200.5
+    },
+    {
+      "timestamp": "2023-10-01T01:00:00Z",
+      "joules": 1350.8,
+      "carbon": 38.7,
+      "efficiency": 0.92,
+      "entropy": 1.35e-23,
+      "temperature": 155000000,
+      "waste_debit": -1.935,
+      "thermodynamic_throughput": 2551.3
+    },
+    {
+      "timestamp": "2023-10-01T02:00:00Z",
+      "joules": 1100.3,
+      "carbon": 52.1,
+      "efficiency": 0.78,
+      "entropy": 1.42e-23,
+      "temperature": 145000000,
+      "waste_debit": -2.605,
+      "thermodynamic_throughput": 3651.6
+    },
+    {
+      "timestamp": "2023-10-01T03:00:00Z",
+      "joules": 1400.9,
+      "carbon": 41.5,
+      "efficiency": 0.89,
+      "entropy": 1.32e-23,
+      "temperature": 160000000,
+      "waste_debit": -2.075,
+      "thermodynamic_throughput": 5052.5
+    },
+    {
+      "timestamp": "2023-10-01T04:00:00Z",
+      "joules": 1250.7,
+      "carbon": 48.9,
+      "efficiency": 0.81,
+      "entropy": 1.39e-23,
+      "temperature": 148000000,
+      "waste_debit": -2.445,
+      "thermodynamic_throughput": 6303.2
+    }
+  ],
+  "aggregates": {
+    "total_joules": 6303.2,
+    "average_carbon": 45.28,
+    "average_efficiency": 0.85,
+    "total_waste_debit": -11.32,
+    "entropy_range": [1.32e-23, 1.42e-23]
+  },
+  "integration_hooks": {
+    "python_load": "import json; data = json.load(open('data/sample_energy_data.json'))",
+    "simulation_input": "Pass 'data' list to FusionSimulator for Monte Carlo runs",
+    "ledger_export": "Use aggregates for negative value debits in contracts",
+    "quantum_optimize": "Feed into QuantumEnergyOptimizer for entropy reduction"
+  }
+}
