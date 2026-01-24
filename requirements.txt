@@ -12,7 +12,7 @@ py-solc-x==1.1.1  # Compile Solidity contracts programmatically
 pqcrypto==0.1.0  # Post-quantum cryptography (lattice-based for quantum-resistant signatures in contracts)
 
 # Energy Grid Integration and APIs (Real-time data for tokenization)
-requests==2.31.0  # HTTP requests for energy APIs (e.g., OpenEI, ENTSO-E)
+requests==2.32.4  # HTTP requests for energy APIs (e.g., OpenEI, ENTSO-E)
 pandas==2.0.3  # Data manipulation for grid datasets (e.g., Joule outputs)
 numpy==1.24.3  # Numerical computing for thermodynamic models
 scipy==1.11.1  # Scientific computing for entropy and fusion simulations
