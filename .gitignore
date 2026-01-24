@@ -1,18 +1,134 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Quantum-Thermo-Chain .gitignore
+# Advanced ignore rules for quantum computing, blockchain, energy grids, and simulations.
+# Prevents commits of sensitive data, logs, and build artifacts.
 
-# Other files and folders
-.settings/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and databases
+*.log
+logs/
+*.sqlite3
+*.db
+
+# Quantum-specific
+# IBM Quantum tokens and simulation data
+qiskit_cache/
+quantum_logs/
+*.qasm
+*.qobj
+# Simulation outputs
+fusion_simulation.png
+energy_optimization_results.csv
+*_ledger.json
+api_simulation_ledger.json
+
+# Blockchain and contracts
+# Private keys and sensitive configs
+*.pem
+*.key
+eth_private_key.txt
+infura_key.txt
+# Build artifacts
+artifacts/
+cache/
+# Test networks
+ganache.db
+
+# Node.js / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# Energy APIs and grids
+# API keys and cached data
+open_ei_cache/
+entsoe_data/
+*.api_key
+# Simulation data
+grid_data.csv
+historical_energy.json
+
+# CI/CD and deployments
+# Secrets (never commit)
+secrets/
+.github/secrets/
+# Build outputs
+dist/
+build/
+*.tar.gz
+*.zip
+
+# Documentation builds
+docs/_build/
+*.md.html
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Rust (for simulations)
+target/
+Cargo.lock
+
+# Global patterns
+# Any file with sensitive keywords
+*secret*
+*password*
+*token*
+# Large files (>100MB)
+*.hdf5
+*.nc
 # Executables
-*.swf
-*.air
-*.ipa
-*.apk
-
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+*.exe
+*.out
