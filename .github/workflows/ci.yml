@@ -1,0 +1,148 @@
+name: Quantum-Thermo-Chain CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [3.9, 3.10, 3.11]
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Cache pip dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest-cov
+    - name: Run quantum simulations
+      run: |
+        python src/quantum/algorithms/energy_optimizer.py
+        python src/grid_integration/simulators/fusion_simulator.py
+    - name: Run unit tests
+      run: |
+        pytest tests/unit/ --cov=src --cov-report=xml --cov-report=html
+    - name: Upload coverage
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        flags: unittests
+        name: codecov-umbrella
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install linting tools
+      run: pip install flake8 black
+    - name: Lint with flake8
+      run: flake8 src/ --count --select=E9,F63,F7,F82 --show-source --statistics
+    - name: Format with black
+      run: black --check src/
+
+  contract-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '16'
+    - name: Install Hardhat
+      run: npm install --save-dev hardhat
+    - name: Compile contracts
+      run: npx hardhat compile
+    - name: Run contract tests
+      run: npx hardhat test
+    - name: Upload contract artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: contract-artifacts
+        path: artifacts/
+
+  api-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+    - name: Start API in background
+      run: python src/backend/api/energy_api.py &
+    - name: Wait for API
+      run: sleep 10
+    - name: Test API endpoints
+      run: |
+        curl -X POST http://localhost:5000/auth/login -H "Content-Type: application/json" -d '{"username":"admin","password":"quantum123"}' | jq .access_token
+        # Add more endpoint tests here
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+    - name: Upload Trivy scan results
+      uses: github/codecov-action@v3
+      if: always()
+      with:
+        file: trivy-results.sarif
+
+  deploy:
+    needs: [test, lint, contract-test, api-test]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+    - name: Deploy contracts to testnet
+      run: python scripts/deploy_contracts.py
+      env:
+        INFURA_PROJECT_ID: ${{ secrets.INFURA_PROJECT_ID }}
+        ETH_PRIVATE_KEY: ${{ secrets.ETH_PRIVATE_KEY }}
+    - name: Deploy API to Heroku (example)
+      uses: akhileshns/heroku-deploy@v3.12.12
+      with:
+        heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
+        heroku_app_name: quantum-thermo-chain-api
+        heroku_email: ${{ secrets.HEROKU_EMAIL }}
+    - name: Notify on Slack
+      uses: 8398a7/action-slack@v3
+      with:
+        status: success
+        text: 'Quantum-Thermo-Chain deployed successfully!'
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      if: always()
