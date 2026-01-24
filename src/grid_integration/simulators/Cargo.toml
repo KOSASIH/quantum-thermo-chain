@@ -1,0 +1,64 @@
+[package]
+name = "fusion_simulator"
+version = "1.0.0"
+edition = "2021"
+description = "High-performance fusion reactor simulator for Quantum-Thermo-Chain thermodynamic modeling."
+authors = ["KOSASIH"]
+license = "MIT"
+repository = "https://github.com/KOSASIH/quantum-thermo-chain"
+keywords = ["fusion", "thermodynamics", "simulation", "quantum", "energy"]
+categories = ["science", "simulation"]
+
+[lib]
+name = "fusion_simulator"
+crate-type = ["cdylib", "rlib"]  # For Python integration via PyO3
+
+[dependencies]
+# Core scientific computing
+nalgebra = "0.32"  # Linear algebra for plasma dynamics
+rand = "0.8"  # Random number generation for Monte Carlo
+serde = { version = "1.0", features = ["derive"] }  # Serialization for data export
+serde_json = "1.0"  # JSON handling for ledger
+csv = "1.1"  # CSV export for energy data
+
+# Physics and thermodynamics
+uom = "0.35"  # Units of measurement for Joules, Kelvin
+dimensioned = "0.8"  # Dimensional analysis for entropy
+statrs = "0.16"  # Statistical functions for distributions
+
+# Parallel processing for scalability
+rayon = "1.7"  # Parallel iterators for large simulations
+tokio = { version = "1.0", features = ["full"] }  # Async runtime for real-time sims
+
+# Integration with Python (for PyO3 binding)
+pyo3 = { version = "0.19", features = ["extension-module"] }
+
+# Logging and error handling
+log = "0.4"
+env_logger = "0.10"
+anyhow = "1.0"  # Error handling
+
+# Optional: For advanced physics (enable with --features physics)
+coolprop = { version = "0.4", optional = true }  # Thermophysical properties (if Rust wrapper available)
+# Note: CoolProp is Python-native; use FFI or reimplement for Rust
+
+[features]
+default = []
+physics = ["coolprop"]  # Enable advanced physics models
+quantum = []  # Placeholder for future quantum Rust libs
+
+[profile.release]
+opt-level = 3  # Maximum optimization for performance
+lto = true  # Link-time optimization
+codegen-units = 1  # Better inlining
+
+[profile.dev]
+opt-level = 0  # Fast compiles for development
+debug = true
+
+[[bin]]
+name = "fusion_sim"
+path = "src/main.rs"  # If adding a binary for standalone runs
+
+[workspace]
+# For multi-crate if expanding
