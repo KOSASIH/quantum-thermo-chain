@@ -1,0 +1,39 @@
+.quantum-dashboard {
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(45deg, #000, #001122);
+  color: #00ff00;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metrics {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.metric {
+  border: 1px solid #00ff00;
+  padding: 10px;
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.particles .particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #00ff00;
+  border-radius: 50%;
+  animation: float 3s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
