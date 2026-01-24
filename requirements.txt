@@ -1,0 +1,51 @@
+# Core Quantum Computing (Qiskit ecosystem for algorithms, circuits, and oracles)
+qiskit==0.44.1  # Quantum SDK for building circuits (e.g., Shor's for secure keys)
+qiskit-aer==0.12.2  # High-performance simulator for quantum circuits (local testing)
+qiskit-ibmq-provider==0.20.2  # Access to IBM Quantum hardware for real fusion simulations
+qiskit-optimization==0.6.0  # Quantum optimization for energy efficiency (e.g., VQE for thermodynamic throughput)
+
+# Blockchain and Smart Contracts (Ethereum-compatible with quantum resistance)
+web3==6.5.0  # Python interface for Ethereum (deploy Joule stablecoins)
+eth-account==0.8.0  # Manage Ethereum accounts with quantum-secure keys
+solc-select==1.0.4  # Solidity compiler selector for contract deployment
+py-solc-x==1.1.1  # Compile Solidity contracts programmatically
+pqcrypto==0.1.0  # Post-quantum cryptography (lattice-based for quantum-resistant signatures in contracts)
+
+# Energy Grid Integration and APIs (Real-time data for tokenization)
+requests==2.31.0  # HTTP requests for energy APIs (e.g., OpenEI, ENTSO-E)
+pandas==2.0.3  # Data manipulation for grid datasets (e.g., Joule outputs)
+numpy==1.24.3  # Numerical computing for thermodynamic models
+scipy==1.11.1  # Scientific computing for entropy and fusion simulations
+matplotlib==3.7.2  # Plotting for energy flow visualizations
+openpyxl==3.1.2  # Excel support for grid data exports
+
+# Thermodynamic Simulations and Modeling (Advanced physics for closed-loop economies)
+sympy==1.12  # Symbolic math for entropy equations and waste debiting
+coolprop==6.4.3  # Thermophysical properties for fusion reactor modeling
+pint==0.22  # Unit conversions (e.g., Joules to thermodynamic units)
+
+# Backend and API (RESTful services for Web4)
+flask==2.3.3  # Lightweight web framework for API endpoints
+flask-cors==4.0.0  # CORS support for decentralized frontends
+gunicorn==21.2.0  # WSGI server for production deployment
+
+# Testing and Quality Assurance (Comprehensive for quantum and grid)
+pytest==7.4.0  # Unit and integration testing
+pytest-cov==4.1.0  # Coverage reports for quantum simulations
+pytest-mock==3.11.1  # Mocking for API and hardware tests
+hypothesis==6.82.0  # Property-based testing for thermodynamic models
+
+# Utilities and Extras (For advanced setup and logging)
+click==8.1.7  # Command-line interfaces (e.g., for scripts)
+loguru==0.7.0  # Advanced logging for quantum errors and grid events
+python-dotenv==1.0.0  # Environment variables for API keys and quantum tokens
+tqdm==4.65.0  # Progress bars for long simulations (e.g., fusion runs)
+
+# Optional Extras (Install with pip install -r requirements.txt[extras])
+# For quantum hardware acceleration
+qiskit-metal==0.1.5  # Quantum circuit design (extras)
+# For AI-driven predictions in thermodynamics
+scikit-learn==1.3.0  # Machine learning for energy forecasting (extras)
+tensorflow==2.13.0  # Deep learning for predictive models (extras)
+# For IoT grid sensors
+paho-mqtt==1.6.1  # MQTT protocol for real-time sensor data (extras)
