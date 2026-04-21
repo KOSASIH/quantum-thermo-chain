@@ -38,7 +38,7 @@ hypothesis==6.82.0  # Property-based testing for thermodynamic models
 # Utilities and Extras (For advanced setup and logging)
 click==8.1.7  # Command-line interfaces (e.g., for scripts)
 loguru==0.7.0  # Advanced logging for quantum errors and grid events
-python-dotenv==1.0.0  # Environment variables for API keys and quantum tokens
+python-dotenv==1.2.2  # Environment variables for API keys and quantum tokens
 tqdm==4.65.0  # Progress bars for long simulations (e.g., fusion runs)
 
 # Optional Extras (Install with pip install -r requirements.txt[extras])
